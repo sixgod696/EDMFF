@@ -7,7 +7,10 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import maximum_filter
 
-from edge_refine import color_gradient, read_dark_map, read_rgb, refine
+if __package__:
+    from .edge_refine import color_gradient, read_dark_map, read_rgb, refine
+else:
+    from edge_refine import color_gradient, read_dark_map, read_rgb, refine
 
 THRESHOLDS = np.arange(1, 100) / 100
 

@@ -2,13 +2,8 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-import numpy as np
 
 from utils.AF.Fsmish import smish as Fsmish
-from utils.AF.Xsmish import Smish
-from utils.img_processing import count_parameters
-import cv2
-from CoTnet import CoTAttention  # 引入CoT注意力机制
 
 #修改，部分卷积层
 from torch import Tensor
@@ -91,8 +86,6 @@ class CoFusion2(nn.Module):
 
 class Fusion(nn.Module):
     def __init__(self, in_ch, out_ch):
-        print("通道数")
-        print(in_ch)
 
         super(Fusion, self).__init__()
         #修改
@@ -273,8 +266,6 @@ class EDMFF(nn.Module):
         self.dblock_3 = _DenseBlock(1, 32, 48) # [128,256,100,100] before (2, 32, 64)
 
 
-        #CoT注意力
-        self.coT_attn = CoTAttention(dim=48)  # 在block 3后引入CoT Attention
 
         self.maxpool = nn.MaxPool2d(kernel_size=3, stride=2, padding=1)
 
@@ -300,7 +291,7 @@ class EDMFF(nn.Module):
         img_h, img_w = slice_shape
         if img_w!=t_shape[-1] or img_h!=t_shape[2]:
             new_tensor = F.interpolate(
-                tensor, size=(img_h, img_w), mode='nearest',align_corners=False)
+                tensor, size=(img_h, img_w), mode='nearest')
 
         else:
             new_tensor=tensor
@@ -312,7 +303,7 @@ class EDMFF(nn.Module):
             img_w= ((t_shape[3]// 8) + 1) * 8
             img_h = ((t_shape[2] // 8) + 1) * 8
             new_tensor = F.interpolate(
-                tensor, size=(img_h, img_w), mode='nearest', align_corners=False)
+                tensor, size=(img_h, img_w), mode='nearest')
         else:
             new_tensor = tensor
         return new_tensor
@@ -328,8 +319,14 @@ class EDMFF(nn.Module):
     def forward(self, x, single_test=False):
         assert x.ndim == 4, x.shape
 
+        # For odd sizes, pad bottom/right, then crop logits to keep pixels aligned.
+        h, w = x.shape[-2:]
+        ph, pw = (-h) % 4, (-w) % 4
+        if ph or pw:
+            x = F.pad(x, (0, pw, 0, ph), mode="replicate")
+
         # Block 0
-        block_0 = self.block_lxt(x)  # [8,16,300,300]
+        block_0 = self.block_0(x)  # [8,16,300,300]
         block_0_side = self.side_lxt(block_0)  # 16 [8,32,150,150]
 
         # Block 1
@@ -359,7 +356,7 @@ class EDMFF(nn.Module):
         block_cat = self.block_cat(block_cat)
 
         results.append(block_cat)
-        return results
+        return [y[..., :h, :w] for y in results]
 
 
 if __name__ == '__main__':
@@ -368,7 +365,7 @@ if __name__ == '__main__':
     img_width = 352
 
     # device = "cuda" if torch.cuda.is_available() else "cpu"
-    device = "cuda"
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     input = torch.rand(batch_size, 3, img_height, img_width).to(device)
     print(f"input shape: {input.shape}")
     model = EDMFF().to(device)
