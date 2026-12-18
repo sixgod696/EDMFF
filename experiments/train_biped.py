@@ -69,6 +69,11 @@ def experiment(args):
     missing, extra = candidate.load_state_dict(baseline.state_dict(), strict=False)
     assert missing and all(s.startswith("detail.") for s in missing) and not extra
     models = { "baseline": baseline, "detail": candidate }
+    if args.ablation:
+        raw = DetailEDMFF(normalize=False)
+        raw.load_state_dict(candidate.state_dict())
+        models["fixed_scale"] = raw
+        assert sum(p.numel() for p in raw.parameters()) == sum(p.numel() for p in candidate.parameters())
     opts = {k: torch.optim.AdamW(m.parameters(), lr=.001) for k,m in models.items()}
     training, test = pairs(args.root,"train"), pairs(args.root,"test")
     assert not ({x.stem for x,_ in training} & {x.stem for x,_ in test})
@@ -76,6 +81,7 @@ def experiment(args):
     dev, train = training[:20], [load(p) for p in training[20:]]
     rng = np.random.default_rng(args.seed)
     t = perf_counter()
+    train_s = dict.fromkeys(models, 0.)
     for it in range(args.steps):
         x, y = [], []
         for j in range(args.batch):
@@ -91,17 +97,22 @@ def experiment(args):
         labels = torch.from_numpy(np.stack(y)[:, None].astype(np.float32))
         log = {}
         for k, m in models.items():
+            start = perf_counter()
             opts[k].zero_grad(set_to_none=True)
             l = loss(m(inputs), labels)
             l.backward()
             opts[k].step()
             log[k] = float(l.detach())
+            train_s[k] += perf_counter() - start
         if it == 0 or (it+1) % 50 == 0 or it+1 == args.steps:
             print("step", it+1, "elapsed", round(perf_counter()-t), log, flush=True)
     if args.weights:
         args.weights.mkdir(parents=True, exist_ok=True)
         for k,m in models.items():
             torch.save(m.state_dict(), args.weights/f"{k}-seed{args.seed}.pth")
+    print("TRAIN_TIMES", json.dumps(train_s), flush=True)
+    if args.fit_only:
+        return
     report_all = {}
     for k,m in models.items():
         m.eval()
@@ -142,7 +153,11 @@ if __name__ == "__main__":
     p.add_argument("--batch",type=int,default=6)
     p.add_argument("--seed",type=int,default=41)
     p.add_argument("--weights",type=Path)
+    p.add_argument("--ablation", action="store_true")
+    p.add_argument("--fit-only", action="store_true")
     a = p.parse_args()
+    if a.fit_only and a.weights is None:
+        p.error("--fit-only requires --weights")
     if min(a.steps, a.threads, a.crop, a.eval_crop, a.batch) < 1:
         p.error("steps, threads, crop, eval-crop and batch must be positive")
     experiment(a)

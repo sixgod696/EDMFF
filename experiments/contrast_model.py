@@ -7,8 +7,9 @@ from edmff import EDMFF
 
 
 class DetailEDMFF(EDMFF):
-    def __init__(self):
+    def __init__(self, normalize=True):
         super().__init__()
+        self.normalize = normalize
         # Nine full-resolution features: two signed RGB contrast components
         # and a three-channel low-pass neighborhood residual.
         self.detail = nn.Sequential(nn.Conv2d(12, 12, 3, padding=1),
@@ -24,7 +25,11 @@ class DetailEDMFF(EDMFF):
         dx = (padded[:, :, 1:-1, 2:] - padded[:, :, 1:-1, :-2]) / 2
         dy = (padded[:, :, 2:, 1:-1] - padded[:, :, :-2, 1:-1]) / 2
         hp = x / 255 - z
-        local = F.avg_pool2d(dx.abs() + dy.abs(), 5, 1, 2, count_include_pad=False)
-        cues = torch.cat([dx, dy, hp], 1) / (.035 + local.repeat(1, 3, 1, 1))
+        cues = torch.cat([dx, dy, hp], 1)
+        if self.normalize:
+            local = F.avg_pool2d(dx.abs() + dy.abs(), 5, 1, 2, count_include_pad=False)
+            cues = cues / (.035 + local.repeat(1, 3, 1, 1))
+        else:
+            cues = cues / .035
         out = self.detail(torch.cat([cues.clamp(-4, 4), *sides[:3]], 1))
         return [*sides[:3], sides[-1] + out]
