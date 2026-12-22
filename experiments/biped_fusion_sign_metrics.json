@@ -1,0 +1,998 @@
+{
+  "dev": [
+    "RGB_068",
+    "RGB_129",
+    "RGB_158",
+    "RGB_041",
+    "RGB_097",
+    "RGB_225",
+    "RGB_255",
+    "RGB_143",
+    "RGB_207",
+    "RGB_148",
+    "RGB_258",
+    "RGB_197",
+    "RGB_073",
+    "RGB_032",
+    "RGB_114",
+    "RGB_055",
+    "RGB_177",
+    "RGB_105",
+    "RGB_037",
+    "RGB_130"
+  ],
+  "strict": [
+    "RGB_068",
+    "RGB_158",
+    "RGB_097",
+    "RGB_255",
+    "RGB_207",
+    "RGB_258",
+    "RGB_073",
+    "RGB_114",
+    "RGB_177",
+    "RGB_037"
+  ],
+  "results": {
+    "41": {
+      "clean": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 5045,
+              "far": 9517
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 97646,
+              "far": 59775
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 2332,
+            "lost": 3288
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 215,
+              "far": 319
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 4079,
+              "far": 1850
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 106,
+            "lost": 112
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 11635,
+          "middle_hit": 11568,
+          "coarse_hit": 9815,
+          "fused_hit": 10297,
+          "shallow_not_fused": 1953,
+          "shallow_and_middle_not_fused": 1437,
+          "shallow_not_middle_not_fused": 516,
+          "fused_not_shallow": 615,
+          "budget": 87484
+        },
+        "strict": {
+          "base": {
+            "precision": 0.2653285172145764,
+            "recall": 0.8337943173246165,
+            "f1": 0.40255629839667717,
+            "faint_recall": 0.7503573846964111,
+            "unmatched_predictions": 64272,
+            "predictions": 87484,
+            "labels": 27839,
+            "matched": 23212,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.2812800740659528,
+            "recall": 0.8294119760048853,
+            "f1": 0.42009315188123136,
+            "faint_recall": 0.7475735460085773,
+            "unmatched_predictions": 58999,
+            "predictions": 82089,
+            "labels": 27839,
+            "matched": 23090,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "dark": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 2744,
+              "far": 4609
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 84968,
+              "far": 49832
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 1261,
+            "lost": 4419
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 135,
+              "far": 201
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 3496,
+              "far": 1746
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 65,
+            "lost": 211
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 11377,
+          "middle_hit": 10926,
+          "coarse_hit": 9203,
+          "fused_hit": 9734,
+          "shallow_not_fused": 2496,
+          "shallow_and_middle_not_fused": 1403,
+          "shallow_not_middle_not_fused": 1093,
+          "fused_not_shallow": 853,
+          "budget": 74783
+        },
+        "strict": {
+          "base": {
+            "precision": 0.2774561063343273,
+            "recall": 0.7453213118287295,
+            "f1": 0.40437722905419893,
+            "faint_recall": 0.7022797381686856,
+            "unmatched_predictions": 54034,
+            "predictions": 74783,
+            "labels": 27839,
+            "matched": 20749,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.29264278661075893,
+            "recall": 0.7345450626818492,
+            "f1": 0.41853944082852346,
+            "faint_recall": 0.696335866375743,
+            "unmatched_predictions": 49428,
+            "predictions": 69877,
+            "labels": 27839,
+            "matched": 20449,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "lowcontrast": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 4643,
+              "far": 5190
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 79092,
+              "far": 37265
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 2141,
+            "lost": 3521
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 228,
+              "far": 229
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 3698,
+              "far": 1129
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 116,
+            "lost": 71
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 10477,
+          "middle_hit": 9603,
+          "coarse_hit": 7896,
+          "fused_hit": 8345,
+          "shallow_not_fused": 2717,
+          "shallow_and_middle_not_fused": 1425,
+          "shallow_not_middle_not_fused": 1292,
+          "fused_not_shallow": 585,
+          "budget": 69265
+        },
+        "strict": {
+          "base": {
+            "precision": 0.29688876055728003,
+            "recall": 0.7386759581881533,
+            "f1": 0.42354588894381284,
+            "faint_recall": 0.6035663230757655,
+            "unmatched_predictions": 48701,
+            "predictions": 69265,
+            "labels": 27839,
+            "matched": 20564,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.316141459280376,
+            "recall": 0.7369517583246524,
+            "f1": 0.4424698600297626,
+            "faint_recall": 0.6022120231735761,
+            "unmatched_predictions": 44379,
+            "predictions": 64895,
+            "labels": 27839,
+            "matched": 20516,
+            "faint_labels": 13291
+          }
+        }
+      }
+    },
+    "73": {
+      "clean": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 36139,
+              "far": 38683
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 9096,
+            "lost": 0
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 1658,
+              "far": 1031
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 520,
+            "lost": 0
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 9109,
+          "middle_hit": 7160,
+          "coarse_hit": 2965,
+          "fused_hit": 7378,
+          "shallow_not_fused": 2846,
+          "shallow_and_middle_not_fused": 19,
+          "shallow_not_middle_not_fused": 2827,
+          "fused_not_shallow": 1115,
+          "budget": 31923
+        },
+        "strict": {
+          "base": {
+            "precision": 0.4828806816401967,
+            "recall": 0.5537196019971982,
+            "f1": 0.5158796559686758,
+            "faint_recall": 0.4626438943646076,
+            "unmatched_predictions": 16508,
+            "predictions": 31923,
+            "labels": 27839,
+            "matched": 15415,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.4631630648330059,
+            "recall": 0.5758468335787923,
+            "f1": 0.5133945012890105,
+            "faint_recall": 0.4854412760514634,
+            "unmatched_predictions": 18581,
+            "predictions": 34612,
+            "labels": 27839,
+            "matched": 16031,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "dark": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 46664,
+              "far": 59788
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 9708,
+            "lost": 0
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 2250,
+              "far": 1898
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 496,
+            "lost": 0
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 10357,
+          "middle_hit": 8945,
+          "coarse_hit": 4223,
+          "fused_hit": 9191,
+          "shallow_not_fused": 2390,
+          "shallow_and_middle_not_fused": 47,
+          "shallow_not_middle_not_fused": 2343,
+          "fused_not_shallow": 1224,
+          "budget": 43763
+        },
+        "strict": {
+          "base": {
+            "precision": 0.4166533372940612,
+            "recall": 0.6549804231473831,
+            "f1": 0.5093153822518924,
+            "faint_recall": 0.6056730118125047,
+            "unmatched_predictions": 25529,
+            "predictions": 43763,
+            "labels": 27839,
+            "matched": 18234,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.39199766233224104,
+            "recall": 0.6746291174251948,
+            "f1": 0.4958679867986799,
+            "faint_recall": 0.6311789933037394,
+            "unmatched_predictions": 29130,
+            "predictions": 47911,
+            "labels": 27839,
+            "matched": 18781,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "lowcontrast": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 20224,
+              "far": 9941
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 7001,
+            "lost": 0
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 861,
+              "far": 252
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 276,
+            "lost": 0
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 2962,
+          "middle_hit": 1759,
+          "coarse_hit": 491,
+          "fused_hit": 1882,
+          "shallow_not_fused": 1355,
+          "shallow_and_middle_not_fused": 2,
+          "shallow_not_middle_not_fused": 1353,
+          "fused_not_shallow": 275,
+          "budget": 12689
+        },
+        "strict": {
+          "base": {
+            "precision": 0.5774292694459768,
+            "recall": 0.2631919249973059,
+            "f1": 0.3615771812080537,
+            "faint_recall": 0.11880219697539689,
+            "unmatched_predictions": 5362,
+            "predictions": 12689,
+            "labels": 27839,
+            "matched": 7327,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.5563686422257644,
+            "recall": 0.27583605732964545,
+            "f1": 0.36881919262265556,
+            "faint_recall": 0.12610036867052893,
+            "unmatched_predictions": 6123,
+            "predictions": 13802,
+            "labels": 27839,
+            "matched": 7679,
+            "faint_labels": 13291
+          }
+        }
+      }
+    },
+    "109": {
+      "clean": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 8716,
+              "far": 13154
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 74173,
+              "far": 53390
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 2357,
+            "lost": 3505
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 345,
+              "far": 406
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 2928,
+              "far": 1528
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 98,
+            "lost": 176
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 11067,
+          "middle_hit": 10271,
+          "coarse_hit": 8878,
+          "fused_hit": 9310,
+          "shallow_not_fused": 2908,
+          "shallow_and_middle_not_fused": 1444,
+          "shallow_not_middle_not_fused": 1464,
+          "fused_not_shallow": 1151,
+          "budget": 80745
+        },
+        "strict": {
+          "base": {
+            "precision": 0.264177348442628,
+            "recall": 0.7662272351736772,
+            "f1": 0.39289398069697196,
+            "faint_recall": 0.674140395756527,
+            "unmatched_predictions": 59414,
+            "predictions": 80745,
+            "labels": 27839,
+            "matched": 21331,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.27511682242990654,
+            "recall": 0.7613420022270915,
+            "f1": 0.4041800551111281,
+            "faint_recall": 0.6688736739146791,
+            "unmatched_predictions": 55845,
+            "predictions": 77040,
+            "labels": 27839,
+            "matched": 21195,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "dark": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 6528,
+              "far": 9905
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 89041,
+              "far": 57466
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 1687,
+            "lost": 5433
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 287,
+              "far": 404
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 3690,
+              "far": 1765
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 99,
+            "lost": 293
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 10787,
+          "middle_hit": 10148,
+          "coarse_hit": 8710,
+          "fused_hit": 9236,
+          "shallow_not_fused": 2851,
+          "shallow_and_middle_not_fused": 1517,
+          "shallow_not_middle_not_fused": 1334,
+          "fused_not_shallow": 1300,
+          "budget": 74206
+        },
+        "strict": {
+          "base": {
+            "precision": 0.2880764358677196,
+            "recall": 0.7678795933761988,
+            "f1": 0.41897202214709195,
+            "faint_recall": 0.6610488300353623,
+            "unmatched_predictions": 52829,
+            "predictions": 74206,
+            "labels": 27839,
+            "matched": 21377,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.30357708591342414,
+            "recall": 0.757247027551277,
+            "f1": 0.43340426188053166,
+            "faint_recall": 0.6499134752840268,
+            "unmatched_predictions": 48361,
+            "predictions": 69442,
+            "labels": 27839,
+            "matched": 21081,
+            "faint_labels": 13291
+          }
+        }
+      },
+      "lowcontrast": {
+        "full": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 7665,
+              "far": 6223
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 58262,
+              "far": 31756
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 1972,
+            "lost": 3735
+          }
+        },
+        "center": {
+          "added": {
+            "positive": {
+              "near": 0,
+              "far": 0
+            },
+            "negative": {
+              "near": 274,
+              "far": 98
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "removed": {
+            "positive": {
+              "near": 2046,
+              "far": 839
+            },
+            "negative": {
+              "near": 0,
+              "far": 0
+            },
+            "zero": {
+              "near": 0,
+              "far": 0
+            }
+          },
+          "labels": {
+            "gained": 60,
+            "lost": 126
+          }
+        },
+        "paired_center_labels": {
+          "faint": 13291,
+          "shallow_hit": 7640,
+          "middle_hit": 5990,
+          "coarse_hit": 5081,
+          "fused_hit": 5231,
+          "shallow_not_fused": 4208,
+          "shallow_and_middle_not_fused": 824,
+          "shallow_not_middle_not_fused": 3384,
+          "fused_not_shallow": 1799,
+          "budget": 50121
+        },
+        "strict": {
+          "base": {
+            "precision": 0.30190937930208894,
+            "recall": 0.5435540069686411,
+            "f1": 0.3881990764494613,
+            "faint_recall": 0.37672108945903243,
+            "unmatched_predictions": 34989,
+            "predictions": 50121,
+            "labels": 27839,
+            "matched": 15132,
+            "faint_labels": 13291
+          },
+          "coarse_down": {
+            "precision": 0.3144429507645774,
+            "recall": 0.5377348324293257,
+            "f1": 0.3968348642093125,
+            "faint_recall": 0.37220675645173423,
+            "unmatched_predictions": 32638,
+            "predictions": 47608,
+            "labels": 27839,
+            "matched": 14970,
+            "faint_labels": 13291
+          }
+        }
+      }
+    }
+  }
+}
