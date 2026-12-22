@@ -160,7 +160,7 @@ if __name__=="__main__":
     p.add_argument("mode",choices=("dev","test"))
     for k in ("data","start","weights","prior","output"):p.add_argument(k,type=Path)
     for k in ("calibration","uded","preview"):p.add_argument("--"+k,type=Path)
-    p.add_argument("--model",choices=(*KINDS[1:],"grayctrl25","localgray25"))
+    p.add_argument("--model",choices=(*KINDS[1:],"grayctrl25","localgray25","headctrl","headlocal","fine","mid","coarse_down","balanced","uniform"))
     p.add_argument("--candidates",nargs="+",default=KINDS[1:])
     p.add_argument("--reuse-baseline",type=Path)
     p.add_argument("--seed",type=int,required=True)
