@@ -1,4 +1,4 @@
-"""Export a recovered-baseline or detail-model checkpoint prediction as a PNG."""
+"""Export a baseline, detail or opt-in reliable-fusion checkpoint as a PNG."""
 import argparse
 from pathlib import Path
 
@@ -9,6 +9,7 @@ import torch
 from edmff import EDMFF
 from .contrast_model import DetailEDMFF
 from .fusion_fast import remove_identity_shuffle
+from .reliable_fusion import ReliableFusion
 from .train_biped import norm
 
 
@@ -17,7 +18,7 @@ def main():
     p.add_argument("image", type=Path)
     p.add_argument("weights", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--model", required=True, choices=["baseline", "detail"])
+    p.add_argument("--model", required=True, choices=["baseline", "detail", "reliable-static", "reliable-dynamic"])
     p.add_argument("--threads", type=int, default=4)
     p.add_argument("--cpu-fast", action="store_true",
                    help="Use channels-last CPU layout and remove the factor-one shuffle")
@@ -25,7 +26,12 @@ def main():
     if a.output.suffix.lower() != ".png":
         p.error("Output must be a .png")
     torch.set_num_threads(a.threads)
-    model = {"baseline": EDMFF, "detail": DetailEDMFF}[a.model]().eval()
+    if a.model.startswith("reliable-"):
+        model = EDMFF()
+        model.block_cat = ReliableFusion(a.model=="reliable-dynamic")
+        model.eval()
+    else:
+        model = {"baseline": EDMFF, "detail": DetailEDMFF}[a.model]().eval()
     model.load_state_dict(torch.load(a.weights, map_location="cpu", weights_only=True))
     with Image.open(a.image) as im:
         image = np.asarray(im.convert("RGB"))

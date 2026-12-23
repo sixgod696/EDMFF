@@ -63,7 +63,7 @@ def getmodel(a,k):
     return remove_identity_shuffle(model_at(a.start if k=="baseline" else a.weights,k,a.seed))
 
 
-def calibrate(a):
+def calibrate(a,loader=getmodel):
     dev=pairs(a.data,"train");random.Random(413).shuffle(dev);dev=dev[:20]
     t=old_record(a.prior,a.seed)["results"]["baseline"]["dev"]["clean"]["threshold"]
     if a.reuse_baseline:
@@ -72,10 +72,10 @@ def calibrate(a):
             raise ValueError("baseline mismatch")
         base={k:old["models"]["baseline"][k] for k in ("tolerance","strict")}
     else:
-        base=metrics(getmodel(a,"baseline"),dev,2)(index(t))
+        base=metrics(loader(a,"baseline"),dev,2)(index(t))
     out={"baseline":{"threshold":t,**base}}
     for k in a.candidates:
-        at=metrics(getmodel(a,k),dev,2)
+        at=metrics(loader(a,k),dev,2)
         grid={}
         # Also record the complete common-threshold result and the best
         # low-contrast strict F1 among thresholds passing tolerant guards,
@@ -93,7 +93,7 @@ def calibrate(a):
     a.output.write_text(json.dumps(dict(seed=a.seed,dev=[p.stem for p,_ in dev],models=out),indent=2)+"\n")
 
 
-def holdout(a):
+def holdout(a,loader=getmodel):
     from .mining_tire_panel import CLUTTER
     from .weak_eval import WINDOWS,continuity
     from PIL import Image,ImageDraw
@@ -107,7 +107,7 @@ def holdout(a):
     test=pairs(a.data,"test")
     if [p.stem for p,_ in test[::5]]!=prior["strict_ids"] or len(test)!=prior["test"]:
         raise ValueError("unexpected holdout")
-    models={q:getmodel(a,q) for q in ("baseline",k)}
+    models={q:loader(a,q) for q in ("baseline",k)}
     thresholds={"baseline":cal["models"]["baseline"]["threshold"],k:float(t)}
     result={q:metrics(m,test,5)(index(thresholds[q])) for q,m in models.items()}
     rgb,gt=load((a.uded/"imgs/16-tire.png",a.uded/"gt/16-tire.png"))
